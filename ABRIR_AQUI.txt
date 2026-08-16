@@ -1,0 +1,7 @@
+EL RINCON DEL CATALOGO
+
+1. Abre index.html con doble clic.
+2. Desde la portada elige L'BEL, esika o cyzone.
+3. Cada catalogo abre sus paginas como imagenes, no como PDF.
+
+No muevas los archivos ni las carpetas internas.

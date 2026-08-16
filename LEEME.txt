@@ -1,0 +1,7 @@
+EL RINCON DEL CATALOGO - VERSION FINAL
+
+Abre index.html.
+La portada permite entrar a L'BEL, esika o cyzone.
+Los catalogos no se abren como PDF: cada pagina fue renderizada desde el PDF original como imagen de alta resolucion.
+Las carpetas catalogos/ y assets/ deben permanecer junto a los HTML.
+WhatsApp de pedidos: +51 977 436 049.

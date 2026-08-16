@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ésika · El Rincón del Catálogo</title>
+<style>
+:root{--brand:#e52b39;--brand2:#a80018;--ink:#2d1730;--soft:#fff7fb;--line:#ead6e2}
+*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:30;background:rgba(255,250,253,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1280px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:Georgia,serif;font-size:22px;font-weight:700}.logo b{color:var(--brand)}
+.nav button{border:0;border-radius:999px;padding:11px 16px;font-weight:700;cursor:pointer}
+.back{background:#fff;color:var(--ink);border:1px solid var(--line)!important}
+.cart{background:var(--brand);color:#fff}
+.hero{padding:55px 18px 42px;text-align:center;background:radial-gradient(circle at 50% 0%,#fff,#ffe9f3 48%,#f8dff0 100%)}
+.hero .brand{font-size:clamp(3rem,9vw,7rem);font-weight:900;letter-spacing:-4px;color:#fff;text-shadow:0 3px 0 var(--brand2),0 12px 35px rgba(70,20,60,.25)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,4vw,3.3rem);margin:8px 0}
+.hero p{max-width:700px;margin:0 auto;color:#715969;line-height:1.6}
+.controls{max-width:1280px;margin:auto;padding:20px 18px;display:flex;gap:12px;align-items:center;position:sticky;top:63px;z-index:20;background:rgba(255,247,251,.93);backdrop-filter:blur(8px)}
+.search{flex:1;border:1px solid #dec9d5;border-radius:14px;padding:13px 15px;font-size:15px;outline:none}
+.count{font-size:13px;color:#795f6e;white-space:nowrap}
+.grid{max-width:1280px;margin:auto;padding:10px 18px 120px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 7px 25px rgba(80,25,60,.08)}
+.page-image{display:block;width:100%;border:0;background:#fff;padding:0;cursor:pointer;position:relative}
+.page-image img{display:block;width:100%;height:390px;object-fit:contain;background:#fff}
+.page-image span{position:absolute;right:10px;bottom:10px;background:rgba(30,15,25,.72);color:#fff;padding:8px 11px;border-radius:999px;font-size:11px}
+.page-info{padding:13px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.page-info small{color:var(--brand);font-weight:700;letter-spacing:1px}.page-info h3{font-family:Georgia,serif;margin:4px 0 0;font-size:18px}
+.order{border:0;border-radius:11px;background:var(--brand2);color:#fff;padding:10px 11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.order.selected{background:#eee7ec;color:var(--ink)}
+.viewer{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,6,10,.94);z-index:100;padding:20px}
+.viewer.show{display:flex}.viewer img{max-width:95vw;max-height:88vh;width:auto;height:auto;object-fit:contain;background:#fff;box-shadow:0 20px 70px #000}
+.close{position:absolute;top:14px;right:16px;border:0;border-radius:50%;width:46px;height:46px;background:#fff;font-size:25px;cursor:pointer}
+.viewer-order{position:absolute;bottom:18px;border:0;border-radius:999px;padding:13px 19px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+.cart-panel{position:fixed;right:18px;bottom:18px;width:min(430px,calc(100vw - 36px));background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;z-index:90;box-shadow:0 25px 70px rgba(30,5,20,.28);display:none}
+.cart-panel.show{display:block}.cart-panel h2{font-family:Georgia,serif;margin:0}
+.items{max-height:230px;overflow:auto;margin:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.item{padding:10px 0;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.item button{border:0;background:none;color:#b31c5c;cursor:pointer;font-weight:700}
+.whatsapp{width:100%;border:0;border-radius:12px;background:#25d366;color:#fff;padding:14px;font-weight:800;cursor:pointer}
+footer{padding:28px;text-align:center;color:#8c7481;font-size:12px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.page-image img{height:300px}.controls{top:59px}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.page-image img{height:auto}.page-info{flex-direction:column;align-items:stretch}.order{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <button class="back" onclick="location.href='index.html'">← Catálogos</button>
+  <div class="logo">El Rincón <b>del Catálogo</b></div>
+  <button class="cart" onclick="document.getElementById('cart').classList.toggle('show')">🛒 Mi pedido (<span id="cartCount">0</span>)</button>
+</div></header>
+<section class="hero">
+  <div class="brand">ésika</div>
+  <h1>Catálogo ésika</h1>
+  <p>Imágenes tomadas directamente del catálogo y mostradas completas para que puedas ver los productos con claridad. Selecciona una página y pulsa <b>PEDIR 1</b>.</p>
+</section>
+<div class="controls">
+  <input id="search" class="search" placeholder="🔎 Buscar página..." oninput="filterCards()">
+  <div id="count" class="count">87 páginas</div>
+</div>
+<main class="grid">
+
+        <article class="page-card" data-search="pagina 1 ésika">
+          <button class="page-image" onclick="openViewer(1)" aria-label="Abrir página 1">
+            <img src="catalogos/esika/pagina-001.jpg" alt="ésika página 1" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 1</h3>
+            </div>
+            <button class="order" id="order-1" onclick="addItem(1)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 2 ésika">
+          <button class="page-image" onclick="openViewer(2)" aria-label="Abrir página 2">
+            <img src="catalogos/esika/pagina-002.jpg" alt="ésika página 2" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 2</h3>
+            </div>
+            <button class="order" id="order-2" onclick="addItem(2)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 3 ésika">
+          <button class="page-image" onclick="openViewer(3)" aria-label="Abrir página 3">
+            <img src="catalogos/esika/pagina-003.jpg" alt="ésika página 3" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 3</h3>
+            </div>
+            <button class="order" id="order-3" onclick="addItem(3)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 4 ésika">
+          <button class="page-image" onclick="openViewer(4)" aria-label="Abrir página 4">
+            <img src="catalogos/esika/pagina-004.jpg" alt="ésika página 4" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 4</h3>
+            </div>
+            <button class="order" id="order-4" onclick="addItem(4)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 5 ésika">
+          <button class="page-image" onclick="openViewer(5)" aria-label="Abrir página 5">
+            <img src="catalogos/esika/pagina-005.jpg" alt="ésika página 5" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 5</h3>
+            </div>
+            <button class="order" id="order-5" onclick="addItem(5)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 6 ésika">
+          <button class="page-image" onclick="openViewer(6)" aria-label="Abrir página 6">
+            <img src="catalogos/esika/pagina-006.jpg" alt="ésika página 6" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 6</h3>
+            </div>
+            <button class="order" id="order-6" onclick="addItem(6)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 7 ésika">
+          <button class="page-image" onclick="openViewer(7)" aria-label="Abrir página 7">
+            <img src="catalogos/esika/pagina-007.jpg" alt="ésika página 7" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 7</h3>
+            </div>
+            <button class="order" id="order-7" onclick="addItem(7)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 8 ésika">
+          <button class="page-image" onclick="openViewer(8)" aria-label="Abrir página 8">
+            <img src="catalogos/esika/pagina-008.jpg" alt="ésika página 8" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 8</h3>
+            </div>
+            <button class="order" id="order-8" onclick="addItem(8)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 9 ésika">
+          <button class="page-image" onclick="openViewer(9)" aria-label="Abrir página 9">
+            <img src="catalogos/esika/pagina-009.jpg" alt="ésika página 9" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 9</h3>
+            </div>
+            <button class="order" id="order-9" onclick="addItem(9)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 10 ésika">
+          <button class="page-image" onclick="openViewer(10)" aria-label="Abrir página 10">
+            <img src="catalogos/esika/pagina-010.jpg" alt="ésika página 10" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 10</h3>
+            </div>
+            <button class="order" id="order-10" onclick="addItem(10)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 11 ésika">
+          <button class="page-image" onclick="openViewer(11)" aria-label="Abrir página 11">
+            <img src="catalogos/esika/pagina-011.jpg" alt="ésika página 11" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 11</h3>
+            </div>
+            <button class="order" id="order-11" onclick="addItem(11)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 12 ésika">
+          <button class="page-image" onclick="openViewer(12)" aria-label="Abrir página 12">
+            <img src="catalogos/esika/pagina-012.jpg" alt="ésika página 12" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 12</h3>
+            </div>
+            <button class="order" id="order-12" onclick="addItem(12)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 13 ésika">
+          <button class="page-image" onclick="openViewer(13)" aria-label="Abrir página 13">
+            <img src="catalogos/esika/pagina-013.jpg" alt="ésika página 13" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 13</h3>
+            </div>
+            <button class="order" id="order-13" onclick="addItem(13)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 14 ésika">
+          <button class="page-image" onclick="openViewer(14)" aria-label="Abrir página 14">
+            <img src="catalogos/esika/pagina-014.jpg" alt="ésika página 14" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 14</h3>
+            </div>
+            <button class="order" id="order-14" onclick="addItem(14)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 15 ésika">
+          <button class="page-image" onclick="openViewer(15)" aria-label="Abrir página 15">
+            <img src="catalogos/esika/pagina-015.jpg" alt="ésika página 15" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 15</h3>
+            </div>
+            <button class="order" id="order-15" onclick="addItem(15)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 16 ésika">
+          <button class="page-image" onclick="openViewer(16)" aria-label="Abrir página 16">
+            <img src="catalogos/esika/pagina-016.jpg" alt="ésika página 16" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 16</h3>
+            </div>
+            <button class="order" id="order-16" onclick="addItem(16)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 17 ésika">
+          <button class="page-image" onclick="openViewer(17)" aria-label="Abrir página 17">
+            <img src="catalogos/esika/pagina-017.jpg" alt="ésika página 17" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 17</h3>
+            </div>
+            <button class="order" id="order-17" onclick="addItem(17)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 18 ésika">
+          <button class="page-image" onclick="openViewer(18)" aria-label="Abrir página 18">
+            <img src="catalogos/esika/pagina-018.jpg" alt="ésika página 18" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 18</h3>
+            </div>
+            <button class="order" id="order-18" onclick="addItem(18)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 19 ésika">
+          <button class="page-image" onclick="openViewer(19)" aria-label="Abrir página 19">
+            <img src="catalogos/esika/pagina-019.jpg" alt="ésika página 19" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 19</h3>
+            </div>
+            <button class="order" id="order-19" onclick="addItem(19)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 20 ésika">
+          <button class="page-image" onclick="openViewer(20)" aria-label="Abrir página 20">
+            <img src="catalogos/esika/pagina-020.jpg" alt="ésika página 20" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 20</h3>
+            </div>
+            <button class="order" id="order-20" onclick="addItem(20)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 21 ésika">
+          <button class="page-image" onclick="openViewer(21)" aria-label="Abrir página 21">
+            <img src="catalogos/esika/pagina-021.jpg" alt="ésika página 21" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 21</h3>
+            </div>
+            <button class="order" id="order-21" onclick="addItem(21)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 22 ésika">
+          <button class="page-image" onclick="openViewer(22)" aria-label="Abrir página 22">
+            <img src="catalogos/esika/pagina-022.jpg" alt="ésika página 22" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 22</h3>
+            </div>
+            <button class="order" id="order-22" onclick="addItem(22)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 23 ésika">
+          <button class="page-image" onclick="openViewer(23)" aria-label="Abrir página 23">
+            <img src="catalogos/esika/pagina-023.jpg" alt="ésika página 23" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 23</h3>
+            </div>
+            <button class="order" id="order-23" onclick="addItem(23)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 24 ésika">
+          <button class="page-image" onclick="openViewer(24)" aria-label="Abrir página 24">
+            <img src="catalogos/esika/pagina-024.jpg" alt="ésika página 24" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 24</h3>
+            </div>
+            <button class="order" id="order-24" onclick="addItem(24)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 25 ésika">
+          <button class="page-image" onclick="openViewer(25)" aria-label="Abrir página 25">
+            <img src="catalogos/esika/pagina-025.jpg" alt="ésika página 25" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 25</h3>
+            </div>
+            <button class="order" id="order-25" onclick="addItem(25)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 26 ésika">
+          <button class="page-image" onclick="openViewer(26)" aria-label="Abrir página 26">
+            <img src="catalogos/esika/pagina-026.jpg" alt="ésika página 26" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 26</h3>
+            </div>
+            <button class="order" id="order-26" onclick="addItem(26)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 27 ésika">
+          <button class="page-image" onclick="openViewer(27)" aria-label="Abrir página 27">
+            <img src="catalogos/esika/pagina-027.jpg" alt="ésika página 27" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 27</h3>
+            </div>
+            <button class="order" id="order-27" onclick="addItem(27)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 28 ésika">
+          <button class="page-image" onclick="openViewer(28)" aria-label="Abrir página 28">
+            <img src="catalogos/esika/pagina-028.jpg" alt="ésika página 28" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 28</h3>
+            </div>
+            <button class="order" id="order-28" onclick="addItem(28)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 29 ésika">
+          <button class="page-image" onclick="openViewer(29)" aria-label="Abrir página 29">
+            <img src="catalogos/esika/pagina-029.jpg" alt="ésika página 29" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 29</h3>
+            </div>
+            <button class="order" id="order-29" onclick="addItem(29)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 30 ésika">
+          <button class="page-image" onclick="openViewer(30)" aria-label="Abrir página 30">
+            <img src="catalogos/esika/pagina-030.jpg" alt="ésika página 30" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 30</h3>
+            </div>
+            <button class="order" id="order-30" onclick="addItem(30)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 31 ésika">
+          <button class="page-image" onclick="openViewer(31)" aria-label="Abrir página 31">
+            <img src="catalogos/esika/pagina-031.jpg" alt="ésika página 31" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 31</h3>
+            </div>
+            <button class="order" id="order-31" onclick="addItem(31)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 32 ésika">
+          <button class="page-image" onclick="openViewer(32)" aria-label="Abrir página 32">
+            <img src="catalogos/esika/pagina-032.jpg" alt="ésika página 32" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 32</h3>
+            </div>
+            <button class="order" id="order-32" onclick="addItem(32)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 33 ésika">
+          <button class="page-image" onclick="openViewer(33)" aria-label="Abrir página 33">
+            <img src="catalogos/esika/pagina-033.jpg" alt="ésika página 33" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 33</h3>
+            </div>
+            <button class="order" id="order-33" onclick="addItem(33)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 34 ésika">
+          <button class="page-image" onclick="openViewer(34)" aria-label="Abrir página 34">
+            <img src="catalogos/esika/pagina-034.jpg" alt="ésika página 34" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 34</h3>
+            </div>
+            <button class="order" id="order-34" onclick="addItem(34)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 35 ésika">
+          <button class="page-image" onclick="openViewer(35)" aria-label="Abrir página 35">
+            <img src="catalogos/esika/pagina-035.jpg" alt="ésika página 35" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 35</h3>
+            </div>
+            <button class="order" id="order-35" onclick="addItem(35)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 36 ésika">
+          <button class="page-image" onclick="openViewer(36)" aria-label="Abrir página 36">
+            <img src="catalogos/esika/pagina-036.jpg" alt="ésika página 36" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 36</h3>
+            </div>
+            <button class="order" id="order-36" onclick="addItem(36)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 37 ésika">
+          <button class="page-image" onclick="openViewer(37)" aria-label="Abrir página 37">
+            <img src="catalogos/esika/pagina-037.jpg" alt="ésika página 37" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 37</h3>
+            </div>
+            <button class="order" id="order-37" onclick="addItem(37)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 38 ésika">
+          <button class="page-image" onclick="openViewer(38)" aria-label="Abrir página 38">
+            <img src="catalogos/esika/pagina-038.jpg" alt="ésika página 38" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 38</h3>
+            </div>
+            <button class="order" id="order-38" onclick="addItem(38)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 39 ésika">
+          <button class="page-image" onclick="openViewer(39)" aria-label="Abrir página 39">
+            <img src="catalogos/esika/pagina-039.jpg" alt="ésika página 39" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 39</h3>
+            </div>
+            <button class="order" id="order-39" onclick="addItem(39)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 40 ésika">
+          <button class="page-image" onclick="openViewer(40)" aria-label="Abrir página 40">
+            <img src="catalogos/esika/pagina-040.jpg" alt="ésika página 40" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 40</h3>
+            </div>
+            <button class="order" id="order-40" onclick="addItem(40)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 41 ésika">
+          <button class="page-image" onclick="openViewer(41)" aria-label="Abrir página 41">
+            <img src="catalogos/esika/pagina-041.jpg" alt="ésika página 41" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 41</h3>
+            </div>
+            <button class="order" id="order-41" onclick="addItem(41)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 42 ésika">
+          <button class="page-image" onclick="openViewer(42)" aria-label="Abrir página 42">
+            <img src="catalogos/esika/pagina-042.jpg" alt="ésika página 42" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 42</h3>
+            </div>
+            <button class="order" id="order-42" onclick="addItem(42)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 43 ésika">
+          <button class="page-image" onclick="openViewer(43)" aria-label="Abrir página 43">
+            <img src="catalogos/esika/pagina-043.jpg" alt="ésika página 43" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 43</h3>
+            </div>
+            <button class="order" id="order-43" onclick="addItem(43)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 44 ésika">
+          <button class="page-image" onclick="openViewer(44)" aria-label="Abrir página 44">
+            <img src="catalogos/esika/pagina-044.jpg" alt="ésika página 44" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 44</h3>
+            </div>
+            <button class="order" id="order-44" onclick="addItem(44)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 45 ésika">
+          <button class="page-image" onclick="openViewer(45)" aria-label="Abrir página 45">
+            <img src="catalogos/esika/pagina-045.jpg" alt="ésika página 45" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 45</h3>
+            </div>
+            <button class="order" id="order-45" onclick="addItem(45)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 46 ésika">
+          <button class="page-image" onclick="openViewer(46)" aria-label="Abrir página 46">
+            <img src="catalogos/esika/pagina-046.jpg" alt="ésika página 46" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 46</h3>
+            </div>
+            <button class="order" id="order-46" onclick="addItem(46)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 47 ésika">
+          <button class="page-image" onclick="openViewer(47)" aria-label="Abrir página 47">
+            <img src="catalogos/esika/pagina-047.jpg" alt="ésika página 47" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 47</h3>
+            </div>
+            <button class="order" id="order-47" onclick="addItem(47)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 48 ésika">
+          <button class="page-image" onclick="openViewer(48)" aria-label="Abrir página 48">
+            <img src="catalogos/esika/pagina-048.jpg" alt="ésika página 48" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 48</h3>
+            </div>
+            <button class="order" id="order-48" onclick="addItem(48)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 49 ésika">
+          <button class="page-image" onclick="openViewer(49)" aria-label="Abrir página 49">
+            <img src="catalogos/esika/pagina-049.jpg" alt="ésika página 49" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 49</h3>
+            </div>
+            <button class="order" id="order-49" onclick="addItem(49)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 50 ésika">
+          <button class="page-image" onclick="openViewer(50)" aria-label="Abrir página 50">
+            <img src="catalogos/esika/pagina-050.jpg" alt="ésika página 50" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 50</h3>
+            </div>
+            <button class="order" id="order-50" onclick="addItem(50)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 51 ésika">
+          <button class="page-image" onclick="openViewer(51)" aria-label="Abrir página 51">
+            <img src="catalogos/esika/pagina-051.jpg" alt="ésika página 51" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 51</h3>
+            </div>
+            <button class="order" id="order-51" onclick="addItem(51)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 52 ésika">
+          <button class="page-image" onclick="openViewer(52)" aria-label="Abrir página 52">
+            <img src="catalogos/esika/pagina-052.jpg" alt="ésika página 52" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 52</h3>
+            </div>
+            <button class="order" id="order-52" onclick="addItem(52)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 53 ésika">
+          <button class="page-image" onclick="openViewer(53)" aria-label="Abrir página 53">
+            <img src="catalogos/esika/pagina-053.jpg" alt="ésika página 53" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 53</h3>
+            </div>
+            <button class="order" id="order-53" onclick="addItem(53)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 54 ésika">
+          <button class="page-image" onclick="openViewer(54)" aria-label="Abrir página 54">
+            <img src="catalogos/esika/pagina-054.jpg" alt="ésika página 54" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 54</h3>
+            </div>
+            <button class="order" id="order-54" onclick="addItem(54)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 55 ésika">
+          <button class="page-image" onclick="openViewer(55)" aria-label="Abrir página 55">
+            <img src="catalogos/esika/pagina-055.jpg" alt="ésika página 55" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 55</h3>
+            </div>
+            <button class="order" id="order-55" onclick="addItem(55)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 56 ésika">
+          <button class="page-image" onclick="openViewer(56)" aria-label="Abrir página 56">
+            <img src="catalogos/esika/pagina-056.jpg" alt="ésika página 56" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 56</h3>
+            </div>
+            <button class="order" id="order-56" onclick="addItem(56)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 57 ésika">
+          <button class="page-image" onclick="openViewer(57)" aria-label="Abrir página 57">
+            <img src="catalogos/esika/pagina-057.jpg" alt="ésika página 57" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 57</h3>
+            </div>
+            <button class="order" id="order-57" onclick="addItem(57)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 58 ésika">
+          <button class="page-image" onclick="openViewer(58)" aria-label="Abrir página 58">
+            <img src="catalogos/esika/pagina-058.jpg" alt="ésika página 58" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 58</h3>
+            </div>
+            <button class="order" id="order-58" onclick="addItem(58)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 59 ésika">
+          <button class="page-image" onclick="openViewer(59)" aria-label="Abrir página 59">
+            <img src="catalogos/esika/pagina-059.jpg" alt="ésika página 59" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 59</h3>
+            </div>
+            <button class="order" id="order-59" onclick="addItem(59)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 60 ésika">
+          <button class="page-image" onclick="openViewer(60)" aria-label="Abrir página 60">
+            <img src="catalogos/esika/pagina-060.jpg" alt="ésika página 60" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 60</h3>
+            </div>
+            <button class="order" id="order-60" onclick="addItem(60)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 61 ésika">
+          <button class="page-image" onclick="openViewer(61)" aria-label="Abrir página 61">
+            <img src="catalogos/esika/pagina-061.jpg" alt="ésika página 61" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 61</h3>
+            </div>
+            <button class="order" id="order-61" onclick="addItem(61)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 62 ésika">
+          <button class="page-image" onclick="openViewer(62)" aria-label="Abrir página 62">
+            <img src="catalogos/esika/pagina-062.jpg" alt="ésika página 62" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 62</h3>
+            </div>
+            <button class="order" id="order-62" onclick="addItem(62)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 63 ésika">
+          <button class="page-image" onclick="openViewer(63)" aria-label="Abrir página 63">
+            <img src="catalogos/esika/pagina-063.jpg" alt="ésika página 63" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 63</h3>
+            </div>
+            <button class="order" id="order-63" onclick="addItem(63)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 64 ésika">
+          <button class="page-image" onclick="openViewer(64)" aria-label="Abrir página 64">
+            <img src="catalogos/esika/pagina-064.jpg" alt="ésika página 64" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 64</h3>
+            </div>
+            <button class="order" id="order-64" onclick="addItem(64)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 65 ésika">
+          <button class="page-image" onclick="openViewer(65)" aria-label="Abrir página 65">
+            <img src="catalogos/esika/pagina-065.jpg" alt="ésika página 65" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 65</h3>
+            </div>
+            <button class="order" id="order-65" onclick="addItem(65)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 66 ésika">
+          <button class="page-image" onclick="openViewer(66)" aria-label="Abrir página 66">
+            <img src="catalogos/esika/pagina-066.jpg" alt="ésika página 66" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 66</h3>
+            </div>
+            <button class="order" id="order-66" onclick="addItem(66)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 67 ésika">
+          <button class="page-image" onclick="openViewer(67)" aria-label="Abrir página 67">
+            <img src="catalogos/esika/pagina-067.jpg" alt="ésika página 67" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 67</h3>
+            </div>
+            <button class="order" id="order-67" onclick="addItem(67)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 68 ésika">
+          <button class="page-image" onclick="openViewer(68)" aria-label="Abrir página 68">
+            <img src="catalogos/esika/pagina-068.jpg" alt="ésika página 68" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 68</h3>
+            </div>
+            <button class="order" id="order-68" onclick="addItem(68)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 69 ésika">
+          <button class="page-image" onclick="openViewer(69)" aria-label="Abrir página 69">
+            <img src="catalogos/esika/pagina-069.jpg" alt="ésika página 69" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 69</h3>
+            </div>
+            <button class="order" id="order-69" onclick="addItem(69)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 70 ésika">
+          <button class="page-image" onclick="openViewer(70)" aria-label="Abrir página 70">
+            <img src="catalogos/esika/pagina-070.jpg" alt="ésika página 70" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 70</h3>
+            </div>
+            <button class="order" id="order-70" onclick="addItem(70)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 71 ésika">
+          <button class="page-image" onclick="openViewer(71)" aria-label="Abrir página 71">
+            <img src="catalogos/esika/pagina-071.jpg" alt="ésika página 71" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 71</h3>
+            </div>
+            <button class="order" id="order-71" onclick="addItem(71)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 72 ésika">
+          <button class="page-image" onclick="openViewer(72)" aria-label="Abrir página 72">
+            <img src="catalogos/esika/pagina-072.jpg" alt="ésika página 72" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 72</h3>
+            </div>
+            <button class="order" id="order-72" onclick="addItem(72)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 73 ésika">
+          <button class="page-image" onclick="openViewer(73)" aria-label="Abrir página 73">
+            <img src="catalogos/esika/pagina-073.jpg" alt="ésika página 73" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 73</h3>
+            </div>
+            <button class="order" id="order-73" onclick="addItem(73)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 74 ésika">
+          <button class="page-image" onclick="openViewer(74)" aria-label="Abrir página 74">
+            <img src="catalogos/esika/pagina-074.jpg" alt="ésika página 74" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 74</h3>
+            </div>
+            <button class="order" id="order-74" onclick="addItem(74)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 75 ésika">
+          <button class="page-image" onclick="openViewer(75)" aria-label="Abrir página 75">
+            <img src="catalogos/esika/pagina-075.jpg" alt="ésika página 75" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 75</h3>
+            </div>
+            <button class="order" id="order-75" onclick="addItem(75)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 76 ésika">
+          <button class="page-image" onclick="openViewer(76)" aria-label="Abrir página 76">
+            <img src="catalogos/esika/pagina-076.jpg" alt="ésika página 76" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 76</h3>
+            </div>
+            <button class="order" id="order-76" onclick="addItem(76)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 77 ésika">
+          <button class="page-image" onclick="openViewer(77)" aria-label="Abrir página 77">
+            <img src="catalogos/esika/pagina-077.jpg" alt="ésika página 77" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 77</h3>
+            </div>
+            <button class="order" id="order-77" onclick="addItem(77)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 78 ésika">
+          <button class="page-image" onclick="openViewer(78)" aria-label="Abrir página 78">
+            <img src="catalogos/esika/pagina-078.jpg" alt="ésika página 78" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 78</h3>
+            </div>
+            <button class="order" id="order-78" onclick="addItem(78)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 79 ésika">
+          <button class="page-image" onclick="openViewer(79)" aria-label="Abrir página 79">
+            <img src="catalogos/esika/pagina-079.jpg" alt="ésika página 79" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 79</h3>
+            </div>
+            <button class="order" id="order-79" onclick="addItem(79)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 80 ésika">
+          <button class="page-image" onclick="openViewer(80)" aria-label="Abrir página 80">
+            <img src="catalogos/esika/pagina-080.jpg" alt="ésika página 80" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 80</h3>
+            </div>
+            <button class="order" id="order-80" onclick="addItem(80)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 81 ésika">
+          <button class="page-image" onclick="openViewer(81)" aria-label="Abrir página 81">
+            <img src="catalogos/esika/pagina-081.jpg" alt="ésika página 81" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 81</h3>
+            </div>
+            <button class="order" id="order-81" onclick="addItem(81)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 82 ésika">
+          <button class="page-image" onclick="openViewer(82)" aria-label="Abrir página 82">
+            <img src="catalogos/esika/pagina-082.jpg" alt="ésika página 82" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 82</h3>
+            </div>
+            <button class="order" id="order-82" onclick="addItem(82)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 83 ésika">
+          <button class="page-image" onclick="openViewer(83)" aria-label="Abrir página 83">
+            <img src="catalogos/esika/pagina-083.jpg" alt="ésika página 83" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 83</h3>
+            </div>
+            <button class="order" id="order-83" onclick="addItem(83)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 84 ésika">
+          <button class="page-image" onclick="openViewer(84)" aria-label="Abrir página 84">
+            <img src="catalogos/esika/pagina-084.jpg" alt="ésika página 84" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 84</h3>
+            </div>
+            <button class="order" id="order-84" onclick="addItem(84)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 85 ésika">
+          <button class="page-image" onclick="openViewer(85)" aria-label="Abrir página 85">
+            <img src="catalogos/esika/pagina-085.jpg" alt="ésika página 85" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 85</h3>
+            </div>
+            <button class="order" id="order-85" onclick="addItem(85)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 86 ésika">
+          <button class="page-image" onclick="openViewer(86)" aria-label="Abrir página 86">
+            <img src="catalogos/esika/pagina-086.jpg" alt="ésika página 86" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 86</h3>
+            </div>
+            <button class="order" id="order-86" onclick="addItem(86)">＋ PEDIR 1</button>
+          </div>
+        </article>
+
+        <article class="page-card" data-search="pagina 87 ésika">
+          <button class="page-image" onclick="openViewer(87)" aria-label="Abrir página 87">
+            <img src="catalogos/esika/pagina-087.jpg" alt="ésika página 87" loading="lazy">
+            <span>🔍 VER GRANDE</span>
+          </button>
+          <div class="page-info">
+            <div>
+              <small>ésika</small>
+              <h3>Página 87</h3>
+            </div>
+            <button class="order" id="order-87" onclick="addItem(87)">＋ PEDIR 1</button>
+          </div>
+        </article>
+</main>
+<div class="viewer" id="viewer" onclick="closeViewer(event)">
+  <button class="close" onclick="closeViewer()">×</button>
+  <img id="viewerImg" src="" alt="Página ampliada">
+  <button class="viewer-order" onclick="addViewer()">＋ PEDIR ESTA PÁGINA</button>
+</div>
+<div class="cart-panel" id="cart">
+  <h2>🛍️ Mi pedido</h2>
+  <div class="items" id="items"><div style="padding:12px;color:#806a77">No has seleccionado artículos.</div></div>
+  <button class="whatsapp" onclick="sendWhatsApp()">📱 ENVIAR PEDIDO POR WHATSAPP</button>
+</div>
+<footer>El Rincón del Catálogo · WhatsApp +51 977 436 049</footer>
+<script>
+const selected=new Map(); let viewerPage=0;
+function addItem(p){
+  if(selected.has(p)) return;
+  selected.set(p,p);
+  const b=document.getElementById("order-"+p); b.classList.add("selected"); b.textContent="✓ AGREGADO";
+  render();
+}
+function removeItem(p){
+  selected.delete(p);
+  const b=document.getElementById("order-"+p); if(b){b.classList.remove("selected");b.textContent="＋ PEDIR 1";}
+  render();
+}
+function render(){
+  document.getElementById("cartCount").textContent=selected.size;
+  const box=document.getElementById("items");
+  if(!selected.size){box.innerHTML='<div style="padding:12px;color:#806a77">No has seleccionado artículos.</div>';return}
+  box.innerHTML=Array.from(selected).map(function(p){
+    return '<div class="item"><span>ésika · página '+p+' · cantidad: 1</span><button onclick="removeItem('+p+')">Quitar</button></div>';
+  }).join("");
+}
+function message(){
+  const arr=Array.from(selected);
+  if(!arr.length) return "";
+  return "Hola, quiero hacer un pedido en El Rincón del Catálogo:\n\n"+
+    arr.map(function(p,i){return (i+1)+". ésika — página "+p+" — cantidad: 1";}).join("\n")+
+    "\n\nGracias.";
+}
+function sendWhatsApp(){
+  if(!selected.size){alert("Selecciona al menos un artículo.");return}
+  window.open("https://wa.me/51977436049?text="+encodeURIComponent(message()),"_blank");
+}
+function openViewer(p){
+  viewerPage=p;
+  document.getElementById("viewerImg").src="catalogos/esika/pagina-"+String(p).padStart(3,"0")+".jpg";
+  document.getElementById("viewer").classList.add("show");
+}
+function addViewer(){if(viewerPage)addItem(viewerPage)}
+function closeViewer(e){if(e && e.target.id!=="viewer")return;document.getElementById("viewer").classList.remove("show")}
+function filterCards(){
+  const q=document.getElementById("search").value.toLowerCase().trim(); let n=0;
+  document.querySelectorAll(".page-card").forEach(function(c){const ok=c.dataset.search.includes(q);c.style.display=ok?"":"none";if(ok)n++;});
+  document.getElementById("count").textContent=n+" páginas";
+}
+</script>
+</body></html>

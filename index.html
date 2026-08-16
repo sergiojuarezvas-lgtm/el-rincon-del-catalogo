@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Rincón del Catálogo</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,sans-serif;color:#31162f;background:#fff7fb}
+.hero{min-height:92vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:
+radial-gradient(circle at 50% 30%,rgba(255,255,255,.1),transparent 30%),
+radial-gradient(circle at 15% 15%,#7c214f 0 1px,transparent 2px),
+radial-gradient(circle at 80% 30%,#ffd58c 0 1px,transparent 2px),
+linear-gradient(135deg,#090508 0%,#190712 48%,#090508 100%);color:white}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,199,112,.55);border-radius:50%;width:72vw;height:72vw;max-width:850px;max-height:850px;transform:rotate(-18deg)}
+.hero:after{width:80vw;height:35vw;border-color:rgba(255,102,175,.3);transform:rotate(18deg)}
+.glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,rgba(245,49,132,.14),transparent 35%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;max-width:900px;padding:40px 20px}
+.icon{font-size:65px;margin-bottom:8px;filter:drop-shadow(0 0 18px rgba(255,196,94,.7))}
+h1{font-family:Georgia,serif;font-size:clamp(3.2rem,9vw,7.2rem);margin:0;color:#f4a7c0;text-shadow:0 0 28px rgba(255,82,158,.3)}
+.script{font-family:cursive;font-size:clamp(2.2rem,5vw,4.3rem);color:#f0b44f;margin-top:-8px}
+.hero p{font-size:20px;line-height:1.5;color:#f6eef2;max-width:650px;margin:22px auto 30px}
+.enter{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:linear-gradient(135deg,#f52f82,#c92a62);color:#fff;border:2px solid #ffd071;border-radius:999px;padding:17px 34px;font-weight:900;font-size:20px;box-shadow:0 0 28px rgba(245,47,130,.45);transition:.2s}
+.enter:hover{transform:translateY(-3px) scale(1.02)}
+.section{padding:70px 20px 90px;background:linear-gradient(#fff8fb,#fff)}
+.title{text-align:center;font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.7rem);margin:0}
+.subtitle{text-align:center;color:#bd2765;font-size:18px;margin:10px 0 38px}
+.cards{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{display:block;text-decoration:none;color:#fff;border-radius:25px;overflow:hidden;position:relative;box-shadow:0 16px 38px rgba(60,20,55,.18);min-height:560px;transition:.25s}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:brightness(.74)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(0,0,0,.72) 90%)}
+.card-content{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:28px;text-align:center}
+.card-content .name{font-size:44px;font-weight:900;text-shadow:0 2px 10px #000}
+.card-content p{font-size:16px;line-height:1.45}
+.view{display:inline-block;padding:13px 28px;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(0,0,0,.25);font-weight:800}
+.features{max-width:1050px;margin:45px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.feature{padding:18px;border-top:1px solid #e9bfd0;color:#8d315b}
+.feature b{display:block;color:#bd2765;margin-top:7px}
+footer{padding:25px;text-align:center;color:#866b79;font-size:13px}
+@media(max-width:800px){.cards{grid-template-columns:1fr}.card{min-height:520px}.features{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.hero{min-height:86vh}.hero p{font-size:17px}.features{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="hero">
+ <div class="glow"></div>
+ <div class="hero-inner">
+  <div class="icon">🛍️</div>
+  <h1>El Rincón</h1>
+  <div class="script">del Catálogo</div>
+  <p>Tu espacio para descubrir tus productos favoritos ✨<br>Elige tu catálogo y explóralo directamente en la web.</p>
+  <a class="enter" href="#catalogos">✨ ENTRAR AL CATÁLOGO</a>
+ </div>
+</section>
+<section class="section" id="catalogos">
+ <h2 class="title">El Rincón del Catálogo</h2>
+ <div class="subtitle">Elige tu catálogo favorito 💗</div>
+ <div class="cards">
+  <a class="card" href="lbel.html">
+    <img src="assets/lbel-portada.jpg" alt="Portada L'BEL">
+    <div class="card-content"><div class="name">L'BEL</div><p>Descubre el catálogo completo</p><span class="view">VER CATÁLOGO →</span></div>
+  </a>
+  <a class="card" href="esika.html">
+    <img src="assets/esika-portada.jpg" alt="Portada ésika">
+    <div class="card-content"><div class="name">ésika</div><p>Descubre el catálogo completo</p><span class="view">VER CATÁLOGO →</span></div>
+  </a>
+  <a class="card" href="cyzone.html">
+    <img src="assets/cyzone-portada.jpg" alt="Portada cyzone">
+    <div class="card-content"><div class="name">cyzone</div><p>Descubre el catálogo completo</p><span class="view">VER CATÁLOGO →</span></div>
+  </a>
+ </div>
+ <div class="features">
+  <div class="feature">🛡️<b>Productos originales</b><span>Catálogos reales</span></div>
+  <div class="feature">✨<b>Las mejores marcas</b><span>L'BEL · ésika · cyzone</span></div>
+  <div class="feature">📦<b>Pedidos fáciles</b><span>Selecciona y envía</span></div>
+  <div class="feature">💬<b>Atención por WhatsApp</b><span>+51 977 436 049</span></div>
+ </div>
+</section>
+<footer>© 2026 El Rincón del Catálogo</footer>
+</body></html>
